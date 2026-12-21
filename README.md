@@ -8,10 +8,18 @@ flasher — so both speak bytes the same way.
 
 Currently shipped:
 
-- **`diag/isotp`** — ISO 15765-2 (ISO-TP) framing over classic 8-byte CAN
-  and CAN FD: single/first/consecutive/flow-control frames, the SF and
-  FF escape forms (lengths over 4095, FD data lengths 8..64), and the
-  STmin encoder/decoder (milliseconds and 100 µs units).
+- **`diag/isotp`** — ISO 15765-2 (ISO-TP): the framing codec over classic
+  8-byte CAN and CAN FD (single/first/consecutive/flow-control frames,
+  the SF and FF escape forms, STmin encoding), and the network-layer
+  **endpoint** over any `can-bus` — multi-frame transfers with flow
+  control, block sizes and STmin pacing, N_Bs timeout, and a send gate
+  that serializes diagnostic traffic (half-duplex, never interleaved).
+- **`diag/transport`** — the bus abstraction (`gen:can-bus`) the
+  diagnostic layer binds to, plus the in-process **simulated CAN
+  segment** (every sent frame fans out to all ports, sender included —
+  frame-accurate, so the protocol state machines run the real code path
+  without hardware). Concrete OS/vendor transports (SocketCAN, PCAN)
+  implement the generic in their own product trees.
 - **`diag/uds`** — ISO 14229 (UDS): service and NRC name tables, request
   builders for every common service (sessions, security access, DID
   read/write, routine control, request-download/transfer-data/exit, ECU
