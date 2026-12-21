@@ -220,15 +220,19 @@
   (set-rx! (isotp-endpoint-rx-box ep) #f 0 0 1 #f))
 
 ;; Emitted autonomously from the receive callback: the peer's sender is
-;; blocked waiting for this flow control right now.
+;; blocked waiting for this flow control right now. INLINE, never a
+;; detached thread: the FC must land on the bus in receive order — a
+;; late detached FC surviving its endpoint's teardown reorders into
+;; the NEXT session's exchange (found over Canal's shared ring, where
+;; a reply visibly preceded its request).
 (define (emit-flow-control! ep)
-  (thread (lambda ()
-            (with-handlers ([exn:fail? (lambda (_) (void))])
-              (send-can! ep
-                         (encode-flow-control 'continue-to-send
-                                              (isotp-options-block-size (isotp-endpoint-options ep))
-                                              (isotp-options-st-min-ms
-                                               (isotp-endpoint-options ep))))))))
+  (with-handlers
+      ([exn:fail? (lambda (_) (void))])
+    (send-can! ep
+               (encode-flow-control
+                'continue-to-send
+                (isotp-options-block-size (isotp-endpoint-options ep))
+                (isotp-options-st-min-ms (isotp-endpoint-options ep))))))
 
 (define (on-frame-received! ep frame)
   (unless (= (can-frame-id frame) (isotp-endpoint-rx-id ep))
