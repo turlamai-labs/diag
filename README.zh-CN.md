@@ -29,7 +29,7 @@
 ## 安装
 
 ```
-raco pkg install https://github.com/turlamai/diag.git
+raco pkg install https://github.com/turlamai-labs/diag.git
 ```
 
 或从检出目录：

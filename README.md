@@ -38,7 +38,7 @@ end to end); the codec is byte-identical to the original.
 ## Installation
 
 ```
-raco pkg install https://github.com/turlamai/diag.git
+raco pkg install https://github.com/turlamai-labs/diag.git
 ```
 
 or from a checkout:
