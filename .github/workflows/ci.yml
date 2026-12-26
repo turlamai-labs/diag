@@ -19,14 +19,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
+        os: [[self-hosted, linux, x64]]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Set up Racket
-        uses: Bogdanp/setup-racket@v1.12
-        with:
-          version: 'stable'
+      - name: Set up Racket
       - name: Install package
         run: raco pkg install --auto --link "$(pwd)"
       - name: Run tests
