@@ -23,8 +23,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Racket
-      - name: Set up Racket
       - name: Install package
         run: raco pkg install --auto --link "$(pwd)"
       - name: Run tests
