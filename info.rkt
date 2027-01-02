@@ -1,5 +1,7 @@
 #lang info
 
+(define name "diag")
+
 ;; Family diagnostics package: the automotive diagnostic protocol layers
 ;; (ISO 15765-2 ISO-TP, ISO 14229 UDS, and later DoIP) shared by the
 ;; family's ECU tools. Extracted from FlashPilot's proven implementation
